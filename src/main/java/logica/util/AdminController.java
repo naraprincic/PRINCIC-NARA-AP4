@@ -1,4 +1,4 @@
-package logica;
+package logica.util;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

@@ -1,0 +1,43 @@
+/* ====== Botones ====== */
+.primary-btn {
+    -fx-background-color: #4b2a7b;
+    -fx-text-fill: white;
+    -fx-background-radius: 18;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14;
+}
+
+.secondary-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #4b2a7b;
+    -fx-text-fill: #4b2a7b;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-padding: 6 14;
+    -fx-font-weight: bold;
+}
+
+/* ====== Textos ====== */
+.title {
+    -fx-text-fill: #4b2a7b;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ====== Inputs ====== */
+.text-field, .password-field, .combo-box {
+    -fx-background-radius: 6;
+    -fx-padding: 6 10;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 6 10;
+}
+
+/* ====== Tabla ====== */
+.table-view {
+    -fx-background-radius: 6;
+}
+.table-view .column-header {
+    -fx-font-weight: bold;
+}

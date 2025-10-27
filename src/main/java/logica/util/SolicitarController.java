@@ -1,4 +1,4 @@
-package logica;
+package logica.util;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -10,7 +10,6 @@ import logica.dao.TurnoDAO;
 import logica.modelo.Especialidad;
 import logica.modelo.Medico;
 import logica.modelo.Slot;
-import logica.util.Session;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -101,7 +100,7 @@ public class SolicitarController {
             slots.addAll(TurnoDAO.slotsDisponibles(
                     med.getIdUsuario(),
                     especialidadElegida.getId(),
-                    21 // días hacia adelante
+                    21
             ));
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -142,7 +141,7 @@ public class SolicitarController {
 
     @FXML
     public void abrirFiltros(ActionEvent e) {
-        new Alert(Alert.AlertType.INFORMATION, "Filtros: próximamente 😉", ButtonType.OK).showAndWait();
+        new Alert(Alert.AlertType.INFORMATION, "Filtros: próximamente", ButtonType.OK).showAndWait();
     }
 
     @FXML

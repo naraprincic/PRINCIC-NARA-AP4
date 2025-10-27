@@ -1,4 +1,4 @@
-package logica;
+package logica.util;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -7,7 +7,6 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import logica.dao.TurnoDAO;
 import logica.modelo.Turno;
-import logica.util.Session;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

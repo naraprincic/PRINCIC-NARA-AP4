@@ -1,14 +1,117 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.MisTurnosController">
 
-</AnchorPane>
+    <!-- TOP BAR -->
+    <top>
+        <AnchorPane prefHeight="56.0" style="-fx-background-color: linear-gradient(to right, #c339a8, #ff7a18);" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fitHeight="36.0" fitWidth="100.0" layoutX="20.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@assets/Logo.png" /></image>
+                </ImageView>
+            </children>
+        </AnchorPane>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="8" style="-fx-background-color: #edd0ff; -fx-pref-width: 220; -fx-padding: 10;" BorderPane.alignment="CENTER">
+            <children>
+
+                <!-- PERFIL -->
+                <TitledPane expanded="false" text="PERFIL">
+                    <content>
+                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
+                            <children>
+                                <Button onAction="#irPerfil" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Datos personales" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- TURNOS -->
+                <TitledPane expanded="true" text="TURNOS">
+                    <content>
+                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
+                            <children>
+                                <Button onAction="#irMisTurnos" style="-fx-background-color: rgba(75,42,123,0.18); -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis turnos" />
+                                <Button onAction="#irSolicitarTurno" style="-fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT; -fx-background-color: transparent;" text="Solicitar turno" textOverrun="CLIP" />
+                                <Button onAction="#irBuscarMedico" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Buscar médico" />
+                                <Button onAction="#irBuscarEspecialidades" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Buscar especialidades" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- RECETAS -->
+                <TitledPane expanded="false" text="RECETAS">
+                    <content>
+                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
+                            <children>
+                                <Button onAction="#irRecetas" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis recetas" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- HISTORIAL -->
+                <TitledPane expanded="false" text="HISTORIAL CLÍNICO">
+                    <content>
+                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
+                            <children>
+                                <Button onAction="#irHistorial" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Ver historial" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+                <!-- INFO -->
+                <TitledPane expanded="false" text="INFORMACIÓN">
+                    <content>
+                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
+                            <children>
+                                <Button onAction="#irInfo" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Acerca de" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO -->
+    <center>
+        <AnchorPane BorderPane.alignment="CENTER">
+            <children>
+
+                <!-- TÍTULO -->
+                <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="MIS TURNOS">
+                    <font><Font size="18.0" /></font>
+                </Label>
+                <TableView fx:id="tabla" layoutX="24.0" layoutY="54.0" prefHeight="494.0" prefWidth="820.0">
+                    <columns>
+                        <TableColumn fx:id="colFecha" prefWidth="97.0" text="FECHA" />
+                  <TableColumn fx:id="colHora" prefWidth="101.0" text="HORA" />
+                  <TableColumn fx:id="colEsp" prefWidth="122.0" text="ESPECIALIDAD" />
+                  <TableColumn fx:id="colMed" minWidth="0.0" prefWidth="182.0" text="MÉDICO" />
+                  <TableColumn fx:id="colEst" prefWidth="145.0" text="ESTADO" />
+                  <TableColumn fx:id="colAcc" prefWidth="171.0" text="ACCIONES" />
+                    </columns>
+                </TableView>
+            </children>
+            <padding><Insets bottom="24" left="0" right="24" top="0" /></padding>
+        </AnchorPane>
+    </center>
+
+    <right>
+        <AnchorPane prefWidth="0.0" BorderPane.alignment="CENTER" />
+    </right>
+
+</BorderPane>

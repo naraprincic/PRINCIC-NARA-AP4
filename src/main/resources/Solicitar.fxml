@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.MenuController">
+<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.SolicitarController">
 
     <!-- TOP BAR -->
     <top>
@@ -41,7 +41,7 @@
                         <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
                             <children>
                                 <Button onAction="#irMisTurnos" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis turnos" />
-                                <Button onAction="#solicitarTurno" style="-fx-background-color: rgba(75,42,123,0.18); -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Solicitar turno" />
+                                <Button onAction="#irSolicitarTurno" style="-fx-background-color: rgba(75,42,123,0.18); -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Solicitar turno" />
                                 <Button onAction="#irBuscarMedico" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Buscar médico" />
                                 <Button onAction="#irBuscarEspecialidades" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Buscar especialidades" />
                             </children>
@@ -122,14 +122,12 @@
                     </columns>
                 </TableView>
 
-                <!-- CTA -->
                 <Button layoutX="24.0" layoutY="560.0" onAction="#solicitarTurno" prefHeight="40.0" prefWidth="240.0" style="-fx-background-color: #4b2a7b; -fx-text-fill: white; -fx-background-radius: 18; -fx-font-weight: bold;" text="SOLICITAR TURNO" />
             </children>
             <padding><Insets bottom="24" left="0" right="24" top="0" /></padding>
         </AnchorPane>
     </center>
 
-    <!-- right vacío a propósito -->
     <right>
         <AnchorPane prefWidth="0.0" BorderPane.alignment="CENTER" />
     </right>

@@ -1,14 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.MedicoController">
 
-</AnchorPane>
+    <!-- TOP BAR -->
+    <top>
+        <AnchorPane prefHeight="56.0" style="-fx-background-color: linear-gradient(to right, #c339a8, #ff7a18);" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fitHeight="36.0" fitWidth="100.0" layoutX="20.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@assets/Logo.png" /></image>
+                </ImageView>
+            </children>
+        </AnchorPane>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="8" style="-fx-background-color: #edd0ff; -fx-pref-width: 220; -fx-padding: 10;" BorderPane.alignment="CENTER">
+            <children>
+                <TitledPane expanded="false" text="OPCIONES">
+                    <content>
+                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
+                            <children>
+                                <Button onAction="#irMisTurnos" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis turnos" />
+                                <Button onAction="#irAgenda" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Agenda" />
+                            </children>
+                        </VBox>
+                    </content>
+                </TitledPane>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CONTENIDO -->
+    <center>
+        <AnchorPane BorderPane.alignment="CENTER">
+            <children>
+
+                <!-- TÍTULO -->
+                <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;">
+                    <font><Font size="18.0" /></font>
+                </Label>
+                <HBox spacing="8" />
+            </children>
+
+
+            <padding><Insets bottom="24" left="0" right="24" top="0" /></padding>
+        </AnchorPane>
+    </center>
+
+    <!-- right vacío a propósito -->
+    <right>
+        <AnchorPane prefWidth="0.0" BorderPane.alignment="CENTER" />
+    </right>
+
+</BorderPane>

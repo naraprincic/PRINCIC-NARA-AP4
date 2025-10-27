@@ -1,4 +1,4 @@
-package logica;
+package logica.util;
 
 import logica.dao.UsuarioDAO;
 import logica.modelo.Usuario;

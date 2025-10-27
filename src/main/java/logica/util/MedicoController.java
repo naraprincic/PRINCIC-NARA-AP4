@@ -1,11 +1,13 @@
-// logica/MedicoController.java
-package logica;
+package logica.util;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+
+import java.net.URL;
 
 public class MedicoController {
     @FXML private BorderPane root;
@@ -13,26 +15,40 @@ public class MedicoController {
 
     @FXML
     public void initialize() {
-        // al abrir, mostrar “Mis turnos”
         irMisTurnos();
     }
 
     @FXML
     public void irMisTurnos() {
-        setCenter(load("/MedicoTurnos.fxml"));
-        tituloL.setText("MIS TURNOS (MÉDICO)");
+        setCenter(loadFXML("/MisTurnos.fxml"));
+        if (tituloL != null) tituloL.setText("MIS TURNOS (MÉDICO)");
     }
 
     @FXML
     public void irAgenda() {
-        setCenter(load("/AgendaMedico.fxml"));
-        tituloL.setText("MI AGENDA");
+        setCenter(loadFXML("/AgendaMedico.fxml"));
+        if (tituloL != null) tituloL.setText("MI AGENDA");
     }
 
-    private Node load(String fxml) {
-        try { return FXMLLoader.load(getClass().getResource(fxml)); }
-        catch (Exception ex) { ex.printStackTrace(); return new Label("No pude cargar: "+fxml); }
+    private Node loadFXML(String path) {
+        try {
+            URL url = getClass().getResource(path.startsWith("/") ? path : "/" + path);
+            if (url == null) {
+                throw new IllegalStateException("No encontré el recurso FXML en el classpath: " + path);
+            }
+            return FXMLLoader.load(url);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            Alert a = new Alert(Alert.AlertType.ERROR, "No pude cargar: " + path);
+            a.showAndWait();
+            return new Label("No pude cargar: " + path);
+        }
     }
 
-    private void setCenter(Node n) { root.setCenter(n); }
+    private void setCenter(Node n) {
+        if (root == null) {
+            throw new IllegalStateException("fx:id=\"root\" no está inyectado. ¿Tiene fx:id en Medico.fxml y controller correcto?");
+        }
+        root.setCenter(n);
+    }
 }

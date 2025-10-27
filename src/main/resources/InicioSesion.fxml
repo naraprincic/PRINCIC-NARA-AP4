@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@assets/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.InicioSesionController">
+    <left>
+        <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fitHeight="413.0" fitWidth="341.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@assets/fondoIS.png" />
+                    </image>
+                </ImageView>
+                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="140.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@assets/wpp.png" />
+                    </image></ImageView>
+                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="40.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@assets/fb.png" />
+                    </image></ImageView>
+                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="90.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@assets/ig.png" />
+                    </image></ImageView>
+            </children>
+        </AnchorPane>
+    </left>
+    <right>
+        <AnchorPane prefHeight="405.0" prefWidth="268.0" BorderPane.alignment="CENTER">
+            <children>
+                <ImageView fitHeight="82.0" fitWidth="225.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@assets/Logo.png" />
+                    </image>
+                </ImageView>
+                <Label layoutX="19.0" layoutY="122.0" styleClass="title" text="INGRESÁ TUS DATOS">
+                    <font>
+                        <Font name="System Bold" />
+                    </font>
+                </Label>
+                <Label fx:id="inicioSMsgL" alignment="CENTER" layoutY="145.0" prefHeight="15.0" prefWidth="219.0" textAlignment="CENTER" />
+                <TextField fx:id="usuarioTF" layoutX="34.0" layoutY="175.0" promptText="DNI" />
+
+                <Button fx:id="inicioSB" layoutX="32.0" layoutY="260.0" mnemonicParsing="false" onAction="#inicioSBAccion" prefHeight="37.0" prefWidth="154.0" styleClass="primary-btn" text="INICIAR SESIÓN">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font></Button>
+                <PasswordField fx:id="passPF" layoutX="34.0" layoutY="209.0" promptText="CONTRASEÑA" />
+                <Button fx:id="registrarseB" layoutX="34.0" layoutY="310.0" mnemonicParsing="false" onAction="#registrarseBAccion" prefHeight="22.0" prefWidth="154.0" styleClass="primary-btn" text="REGISTRARSE">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Button>
+                <Button fx:id="salirB" layoutX="170.0" layoutY="355.0" mnemonicParsing="false" onAction="#volverBAccion" prefHeight="19.0" prefWidth="74.0" styleClass="primary-btn" text="SALIR">
+                    <font>
+                        <Font name="System Bold" size="1.0" />
+                    </font>
+                </Button>
+            </children>
+        </AnchorPane>
+    </right>
+</BorderPane>

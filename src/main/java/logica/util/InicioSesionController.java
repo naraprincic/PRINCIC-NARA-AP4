@@ -1,8 +1,7 @@
-package logica;
+package logica.util;
 
 import logica.dao.UsuarioDAO;
 import logica.modelo.Usuario;
-import logica.util.Session;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
