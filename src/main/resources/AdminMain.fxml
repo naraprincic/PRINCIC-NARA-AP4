@@ -29,7 +29,7 @@
                     <content>
                         <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
                             <children>
-                                <Button onAction="#irAgregarMedico" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Agregar médico" />
+                                <Button onAction="#irAgregarM" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Agregar médico" />
                             </children>
                         </VBox>
                     </content>
