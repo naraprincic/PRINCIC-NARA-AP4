@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="650" prefWidth="850" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.MisTurnosController">
+
+    <children>
+
+        <Label layoutX="24" layoutY="24" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="MIS TURNOS">
+            <font><Font size="18" /></font>
+        </Label>
+
+        <TableView fx:id="tabla" layoutX="24" layoutY="60" prefHeight="520" prefWidth="800">
+
+            <columns>
+                <TableColumn fx:id="colFecha" prefWidth="100" text="FECHA" />
+                <TableColumn fx:id="colHora" prefWidth="100" text="HORA" />
+                <TableColumn fx:id="colEsp" prefWidth="150" text="ESPECIALIDAD" />
+                <TableColumn fx:id="colMed" prefWidth="146.0" text="MÉDICO" />
+                <TableColumn fx:id="colEst" prefWidth="162.0" text="ESTADO" />
+                <TableColumn fx:id="colAcc" prefWidth="141.0" text="ACCIONES" />
+            </columns>
+
+        </TableView>
+
+    </children>
+</AnchorPane>

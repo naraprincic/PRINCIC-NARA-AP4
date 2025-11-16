@@ -6,9 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.MedicoController">
-
-    <!-- TOP BAR -->
+<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.MedicoController" fx:id="root">
     <top>
         <AnchorPane prefHeight="56.0" style="-fx-background-color: linear-gradient(to right, #c339a8, #ff7a18);" BorderPane.alignment="CENTER">
             <children>
@@ -19,7 +17,6 @@
         </AnchorPane>
     </top>
 
-    <!-- SIDEBAR -->
     <left>
         <VBox spacing="8" style="-fx-background-color: #edd0ff; -fx-pref-width: 220; -fx-padding: 10;" BorderPane.alignment="CENTER">
             <children>
@@ -27,36 +24,34 @@
                     <content>
                         <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
                             <children>
-                                <Button onAction="#irMisTurnos" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis turnos" />
+                                <Button onAction="#irMisTurnosMedico" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis turnos" />
                                 <Button onAction="#irAgenda" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Agenda" />
+                                <Button onAction="#irPerfilMedico" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Perfil" />
+                                <Button onAction="#irHistoriaClinica" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Historia clínica" />
                             </children>
                         </VBox>
                     </content>
                 </TitledPane>
+                <Button text="Cerrar sesión" onAction="#cerrarSesion" style="-fx-background-color: transparent; -fx-text-fill: #b3261e; -fx-alignment: CENTER_LEFT;"/>
             </children>
         </VBox>
     </left>
 
-    <!-- CONTENIDO -->
     <center>
         <AnchorPane BorderPane.alignment="CENTER">
             <children>
-
-                <!-- TÍTULO -->
-                <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;">
+                <Label fx:id="tituloL" layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;">
                     <font><Font size="18.0" /></font>
                 </Label>
                 <HBox spacing="8" />
             </children>
-
-
-            <padding><Insets bottom="24" left="0" right="24" top="0" /></padding>
+            <padding>
+                <Insets bottom="24" left="24" right="24" top="24" />
+            </padding>
         </AnchorPane>
     </center>
 
-    <!-- right vacío a propósito -->
     <right>
         <AnchorPane prefWidth="0.0" BorderPane.alignment="CENTER" />
     </right>
-
 </BorderPane>

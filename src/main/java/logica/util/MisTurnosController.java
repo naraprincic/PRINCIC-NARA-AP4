@@ -1,24 +1,16 @@
 package logica.util;
 
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
-import logica.dao.TurnoDAO;
-import logica.modelo.Turno;
-import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import logica.dao.TurnoDAO;
+import logica.modelo.Turno;
 
 import java.sql.SQLException;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Objects;
-import java.util.Locale;
 
 public class MisTurnosController {
 
@@ -29,100 +21,123 @@ public class MisTurnosController {
     @FXML private TableColumn<Turno, String> colMed;
     @FXML private TableColumn<Turno, String> colEst;
     @FXML private TableColumn<Turno, Void>   colAcc;
-    @FXML private BorderPane root;
 
     private final ObservableList<Turno> datos = FXCollections.observableArrayList();
 
-    private static final DateTimeFormatter FMT_FECHA =
-            DateTimeFormatter.ofPattern("EEEE dd/MM").withLocale(new Locale("es", "AR"));
-    private static final DateTimeFormatter FMT_HORA =
-            DateTimeFormatter.ofPattern("HH:mm");
-
     @FXML
     public void initialize() {
-        colFecha.setCellValueFactory(c ->
-                new ReadOnlyStringWrapper(c.getValue().getFecha().format(FMT_FECHA)));
+        DateTimeFormatter df = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter hf = DateTimeFormatter.ofPattern("HH:mm");
 
-        colHora.setCellValueFactory(c ->
-                new ReadOnlyStringWrapper(c.getValue().getHora().format(FMT_HORA)));
+        colFecha.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getFecha().format(df)));
+        colHora.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getHora().format(hf)));
+        colEsp.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getEspecialidad()));
+        colMed.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getMedico()));
+        colEst.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().getEstado()));
 
-        colEsp.setCellValueFactory(new PropertyValueFactory<>("especialidad"));
-        colMed.setCellValueFactory(new PropertyValueFactory<>("medico"));
-        colEst.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        tabla.setItems(datos);
 
-        colAcc.setCellFactory(tc -> new TableCell<>() {
-            private final Button btn = new Button("Cancelar");
-            {
-                btn.setStyle("-fx-background-color:#b3261e; -fx-text-fill:white; -fx-background-radius:14;");
-                btn.setOnAction(e -> {
+        cargarTurnosSegunRol();
+        configurarAcciones();
+    }
+
+    private void cargarTurnosSegunRol() {
+        var u = Sesion.getUsuarioActual();
+        if (u == null) return;
+
+        try {
+            List<Turno> lista;
+
+            if ("MEDICO".equalsIgnoreCase(u.getRol())) {
+                lista = TurnoDAO.listarDeMedico(u.getId());
+            } else {
+                lista = TurnoDAO.listarDePaciente(u.getId());
+            }
+
+            datos.setAll(lista);
+
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Error cargando turnos").showAndWait();
+        }
+    }
+
+    private void configurarAcciones() {
+        var u = Sesion.getUsuarioActual();
+        if (u == null) return;
+
+        boolean esMedico = "MEDICO".equalsIgnoreCase(u.getRol());
+
+        if (esMedico) {
+            colAcc.setCellFactory(col -> new TableCell<>() {
+
+                private final Button btnAtendido   = new Button("Atendido");
+                private final Button btnNoAsistio  = new Button("No asistió");
+                private final HBox cont = new HBox(5, btnAtendido, btnNoAsistio);
+
+                {
+                    btnAtendido.setOnAction(e -> cambiarEstado("ATENDIDO"));
+                    btnNoAsistio.setOnAction(e -> cambiarEstado("NO_ASISTIO"));
+                }
+
+                private void cambiarEstado(String nuevo) {
                     Turno t = getTableView().getItems().get(getIndex());
                     try {
-                        int ok = TurnoDAO.cancelar(t.getIdTurno(), Session.getUsuarioActual().getId());
-                        if (ok == 1) {
-                            getTableView().getItems().remove(t);
-                            info("Turno cancelado.");
+                        int n = TurnoDAO.cambiarEstadoComoMedico(t.getId(), u.getId(), nuevo);
+                        if (n > 0) {
+                            t.setEstado(nuevo);
+                            tabla.refresh();
                         } else {
-                            err("No se pudo cancelar (verificá estado/fecha).");
+                            new Alert(Alert.AlertType.WARNING, "No se pudo cambiar el estado del turno").showAndWait();
                         }
                     } catch (SQLException ex) {
                         ex.printStackTrace();
-                        err("Error cancelando el turno.");
+                        new Alert(Alert.AlertType.ERROR, "Error al actualizar estado").showAndWait();
                     }
-                });
-            }
-            @Override
-            protected void updateItem(Void item, boolean empty) {
-                super.updateItem(item, empty);
-                setGraphic(empty ? null : btn);
-            }
-        });
+                }
 
-        tabla.setItems(datos);
-        cargarDatos();
-    }
+                @Override
+                protected void updateItem(Void item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setGraphic(empty ? null : cont);
+                }
+            });
 
-    private void cargarDatos() {
-        try {
-            List<Turno> lista = TurnoDAO.listarDePaciente(Session.getUsuarioActual().getId());
-            datos.setAll(lista);
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-            err("No pude cargar tus turnos.");
+        } else {
+            colAcc.setCellFactory(col -> new TableCell<>() {
+
+                private final Button btnCancelar = new Button("Cancelar");
+                {
+                    btnCancelar.setOnAction(e -> {
+                        Turno t = getTableView().getItems().get(getIndex());
+
+                        Alert conf = new Alert(Alert.AlertType.CONFIRMATION, "¿Cancelar el turno del " + t.getFecha() + " a las " + t.getHora() + "?", ButtonType.OK, ButtonType.CANCEL);
+                        conf.setHeaderText(null);
+                        conf.showAndWait().ifPresent(bt -> {
+                            if (bt == ButtonType.OK) {
+                                try {
+                                    int n = TurnoDAO.cancelar(t.getId(), u.getId());
+                                    if (n > 0) {
+                                        t.setEstado("CANCELADO");
+                                        tabla.refresh();
+                                    } else {
+                                        new Alert(Alert.AlertType.WARNING, "No se pudo cancelar (puede que ya haya pasado o no esté AGENDADO)").showAndWait();
+                                    }
+                                } catch (SQLException ex) {
+                                    ex.printStackTrace();
+                                    new Alert(Alert.AlertType.ERROR, "Error al cancelar el turno").showAndWait();
+                                }
+                            }
+                        });
+                    });
+                }
+
+                @Override
+                protected void updateItem(Void item, boolean empty) {
+                    super.updateItem(item, empty);
+                    setGraphic(empty ? null : btnCancelar);
+                }
+            });
         }
     }
-
-    @FXML
-    public void irSolicitarTurno() {
-        try {
-            var root = FXMLLoader.load(getClass().getResource("/Solicitar.fxml"));
-            Stage st = (Stage) tabla.getScene().getWindow();
-            st.setScene(new Scene((Parent) root));
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            err("No pude abrir Solicitar Turno");
-        }
-    }
-
-    @FXML
-    public void irMisTurnos() {
-        try {
-            var root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/MisTurnos.fxml")));
-            Stage st = (Stage) tabla.getScene().getWindow();
-            st.setScene(new Scene((Parent) root));
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            err("No pude abrir Mis Turnos");
-        }
-    }
-
-    @FXML public void irBuscarMedico() { alertInfo("Sección en construcción"); }
-    @FXML public void irBuscarEspecialidades() { alertInfo("Sección en construcción"); }
-    @FXML public void irRecetas() { alertInfo("Sección en construcción"); }
-    @FXML public void irHistorial() { alertInfo("Sección en construcción"); }
-    @FXML public void irPerfil() { alertInfo("Sección en construcción"); }
-    @FXML public void irInfo() { alertInfo("CIMAD – Demo TP"); }
-
-    private void err(String m)  { new Alert(Alert.AlertType.ERROR, m, ButtonType.OK).showAndWait(); }
-    private void info(String m) { new Alert(Alert.AlertType.INFORMATION, m, ButtonType.OK).showAndWait(); }
-    private void alertInfo(String m) { new Alert(Alert.AlertType.INFORMATION, m, ButtonType.OK).showAndWait(); }
 }

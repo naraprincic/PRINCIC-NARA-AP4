@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.AdminEspecialidadesController" spacing="10">
+
+    <padding>
+        <Insets top="16" left="16" right="16" bottom="16"/>
+    </padding>
+
+    <Label text="Gestión de especialidades">
+        <font><Font size="18"/></font>
+    </Label>
+
+    <TableView fx:id="tablaEspecialidades" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="300"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="8">
+        <Label text="Nueva especialidad:"/>
+        <TextField fx:id="txtNombre" promptText="Ej: Cardiología" HBox.hgrow="ALWAYS"/>
+        <Button text="Agregar" onAction="#agregarEspecialidad" style="-fx-background-color: #4b2a7b; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

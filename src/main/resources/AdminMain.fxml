@@ -4,73 +4,51 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.AdminController">
+<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.AdminMainController">
 
-    <!-- TOP BAR -->
     <top>
-        <AnchorPane prefHeight="56.0" style="-fx-background-color: linear-gradient(to right, #c339a8, #ff7a18);" BorderPane.alignment="CENTER">
+        <AnchorPane prefHeight="56.0"
+                    style="-fx-background-color: linear-gradient(to right, #c339a8, #ff7a18);">
             <children>
-                <ImageView fitHeight="36.0" fitWidth="100.0" layoutX="20.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
-                    <image><Image url="@assets/Logo.png" /></image>
+                <ImageView fitHeight="36" fitWidth="100"
+                           layoutX="20" layoutY="10"
+                           preserveRatio="true">
+                    <image>
+                        <Image url="@assets/Logo.png"/>
+                    </image>
                 </ImageView>
             </children>
         </AnchorPane>
     </top>
 
-    <!-- SIDEBAR -->
     <left>
-        <VBox spacing="8" style="-fx-background-color: #edd0ff; -fx-pref-width: 220; -fx-padding: 10;" BorderPane.alignment="CENTER">
+        <VBox spacing="8"
+              style="-fx-background-color: #edd0ff; -fx-pref-width: 220; -fx-padding: 10;">
             <children>
-
-                <!-- ADMINISTRACION -->
-                <TitledPane expanded="false" text="ADMINISTRACIÓN">
+                <TitledPane expanded="true" text="GESTIÓN">
                     <content>
                         <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
                             <children>
-                                <Button onAction="#irAgregarM" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Agregar médico" />
+                                <Button text="Agregar Médico" onAction="#irPadron" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b;"/>
+                                <Button text="Especialidades" onAction="#irEspecialidades" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b;"/>
                             </children>
                         </VBox>
                     </content>
                 </TitledPane>
-
+                <Button text="Cerrar sesión" onAction="#cerrarSesion" style="-fx-background-color: transparent; -fx-text-fill: #b3261e; -fx-alignment: CENTER_LEFT;"/>
             </children>
         </VBox>
     </left>
 
-    <!-- CONTENIDO -->
     <center>
-        <AnchorPane BorderPane.alignment="CENTER">
+        <StackPane fx:id="contentPane" BorderPane.alignment="CENTER">
             <children>
-
-                <!-- TÍTULO -->
-                <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="ADMINISTRACIÓN">
-                    <font><Font size="18.0" /></font>
-                </Label>
-                <Label layoutX="198.0" layoutY="24.0" style="-fx-font-weight:bold; -fx-text-fill:#4b2a7b; -fx-font-size:18" text="Padrón de médicos" />
-                <HBox spacing="8" />
-                <TableView fx:id="tablaPadron" layoutX="24.0" layoutY="115.0" prefHeight="453.0" prefWidth="820.0">
-                    <columns>
-                        <TableColumn fx:id="colDni" prefWidth="150" text="DNI" />
-                        <TableColumn fx:id="colHab" prefWidth="119.0" text="Habilitado" />
-                        <TableColumn fx:id="colMat" prefWidth="201.0" text="Matrícula" />
-                  <TableColumn fx:id="colAcc" prefWidth="201.0" text="Acciones" />
-                    </columns>
-                </TableView>
-                  <TextField fx:id="dniTF" layoutX="24.0" layoutY="80.0" promptText="DNI" />
-                  <Button layoutX="344.0" layoutY="80.0" onAction="#agregar" text="Agregar" />
-            <TextField fx:id="matriculaTF" layoutX="183.0" layoutY="80.0" promptText="MATRICULA" />
+                <Label text="Bienvenido al Panel Administrador" style="-fx-text-fill:#4b2a7b; -fx-font-size:18; -fx-font-weight:bold;"/>
             </children>
-
-
-            <padding><Insets bottom="24" left="0" right="24" top="0" /></padding>
-        </AnchorPane>
+            <padding>
+                <Insets top="24" bottom="24" left="24" right="24"/>
+            </padding>
+        </StackPane>
     </center>
-
-    <!-- right vacío a propósito -->
-    <right>
-        <AnchorPane prefWidth="0.0" BorderPane.alignment="CENTER" />
-    </right>
-
 </BorderPane>

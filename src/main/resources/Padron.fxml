@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.PadronController" prefWidth="850" prefHeight="650">
+
+    <children>
+        <Label layoutX="24" layoutY="24" text="PADRÓN DE MÉDICOS" style="-fx-text-fill:#4b2a7b; -fx-font-weight:bold;">
+            <font><Font size="18"/></font>
+        </Label>
+        <TextField fx:id="dniTF" layoutX="24" layoutY="70" promptText="DNI"/>
+        <TextField fx:id="matriculaTF" layoutX="180" layoutY="70" promptText="Matrícula"/>
+        <Button text="Guardar" layoutX="360" layoutY="70" onAction="#agregar"/>
+        <TableView fx:id="tablaPadron" layoutX="24" layoutY="120" prefWidth="800" prefHeight="480">
+
+            <columns>
+                <TableColumn fx:id="colDni" prefWidth="150" text="DNI"/>
+                <TableColumn fx:id="colHab" prefWidth="100" text="Habilitado"/>
+                <TableColumn fx:id="colMat" prefWidth="200" text="Matrícula"/>
+                <TableColumn fx:id="colAcc" prefWidth="150" text="Acciones"/>
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

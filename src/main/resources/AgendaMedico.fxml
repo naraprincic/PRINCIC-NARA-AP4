@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.AgendaMedicoController" prefWidth="850" prefHeight="650">
+    <children>
+        <Label layoutX="24" layoutY="24" text="MI AGENDA" style="-fx-text-fill:#4b2a7b; -fx-font-weight:bold;">
+            <font><Font size="18"/></font>
+        </Label>
+
+        <HBox layoutX="24" layoutY="70" spacing="12">
+            <VBox spacing="6">
+                <Label text="Día:" style="-fx-text-fill:#4b2a7b; -fx-font-weight:bold;"/>
+                <DatePicker fx:id="fechaDP"/>
+            </VBox>
+            <VBox alignment="BOTTOM_LEFT">
+                <Button text="Agregar horario" onAction="#agregarHorario" style="-fx-background-color:#4b2a7b; -fx-text-fill:white; -fx-background-radius:6;"/>
+            </VBox>
+        </HBox>
+        <TableView fx:id="tablaAgenda" layoutX="24" layoutY="130" prefWidth="800" prefHeight="500">
+            <columns>
+                <TableColumn fx:id="colHora" text="HORA" prefWidth="150"/>
+                <TableColumn fx:id="colDisponible" text="DISPONIBLE" prefWidth="150"/>
+                <TableColumn fx:id="colAcciones" text="ACCIONES" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

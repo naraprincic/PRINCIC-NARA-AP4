@@ -1,135 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="650" prefWidth="1100" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.SolicitarController">
+<AnchorPane prefHeight="580" prefWidth="860" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.SolicitarController">
 
-    <!-- TOP BAR -->
-    <top>
-        <AnchorPane prefHeight="56.0" style="-fx-background-color: linear-gradient(to right, #c339a8, #ff7a18);" BorderPane.alignment="CENTER">
+    <children>
+        <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="SOLICITAR UN TURNO">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+
+        <GridPane hgap="14.0" vgap="10.0"
+                  layoutX="24.0" layoutY="70.0">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="60" />
+                <ColumnConstraints percentWidth="40" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="40" />
+                <RowConstraints minHeight="40" />
+            </rowConstraints>
             <children>
-                <ImageView fitHeight="36.0" fitWidth="100.0" layoutX="20.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
-                    <image><Image url="@assets/Logo.png" /></image>
-                </ImageView>
+                <ComboBox fx:id="espCB" promptText="SELECCIONAR ESPECIALIDAD" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="medicoCB" promptText="SELECCIONAR MÉDICO" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Button maxWidth="140" onAction="#abrirFiltros"
+                        style="-fx-background-color: transparent;
+                               -fx-border-color: #4b2a7b;
+                               -fx-text-fill: #4b2a7b;
+                               -fx-background-radius: 18;
+                               -fx-border-radius: 18;
+                               -fx-padding: 6 14;"
+                        text="Filtros"
+                        GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Button maxWidth="140"
+                        onAction="#buscar"
+                        style="-fx-background-color: #4b2a7b;
+                               -fx-text-fill: white;
+                               -fx-background-radius: 18;
+                               -fx-padding: 6 14;
+                               -fx-font-weight: bold;"
+                        text="Buscar"
+                        GridPane.columnIndex="1" GridPane.rowIndex="1" />
             </children>
-        </AnchorPane>
-    </top>
+        </GridPane>
 
-    <!-- SIDEBAR -->
-    <left>
-        <VBox spacing="8" style="-fx-background-color: #edd0ff; -fx-pref-width: 220; -fx-padding: 10;" BorderPane.alignment="CENTER">
-            <children>
+        <TableView fx:id="tablaSlots" layoutX="24.0" layoutY="168.0" prefHeight="360.0" prefWidth="820.0">
+            <columns>
+                <TableColumn fx:id="colDia" prefWidth="410.0" text="DÍAS" />
+                <TableColumn fx:id="colHora" prefWidth="410.0" text="HORARIOS" />
+            </columns>
+        </TableView>
 
-                <!-- PERFIL -->
-                <TitledPane expanded="false" text="PERFIL">
-                    <content>
-                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
-                            <children>
-                                <Button onAction="#irPerfil" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Datos personales" />
-                            </children>
-                        </VBox>
-                    </content>
-                </TitledPane>
-
-                <!-- TURNOS -->
-                <TitledPane expanded="true" text="TURNOS">
-                    <content>
-                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
-                            <children>
-                                <Button onAction="#irMisTurnos" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis turnos" />
-                                <Button onAction="#irSolicitarTurno" style="-fx-background-color: rgba(75,42,123,0.18); -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Solicitar turno" />
-                                <Button onAction="#irBuscarMedico" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Buscar médico" />
-                                <Button onAction="#irBuscarEspecialidades" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Buscar especialidades" />
-                            </children>
-                        </VBox>
-                    </content>
-                </TitledPane>
-
-                <!-- RECETAS -->
-                <TitledPane expanded="false" text="RECETAS">
-                    <content>
-                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
-                            <children>
-                                <Button onAction="#irRecetas" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Mis recetas" />
-                            </children>
-                        </VBox>
-                    </content>
-                </TitledPane>
-
-                <!-- HISTORIAL -->
-                <TitledPane expanded="false" text="HISTORIAL CLÍNICO">
-                    <content>
-                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
-                            <children>
-                                <Button onAction="#irHistorial" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Ver historial" />
-                            </children>
-                        </VBox>
-                    </content>
-                </TitledPane>
-
-                <!-- INFO -->
-                <TitledPane expanded="false" text="INFORMACIÓN">
-                    <content>
-                        <VBox spacing="6" style="-fx-padding: 6 0 6 10;">
-                            <children>
-                                <Button onAction="#irInfo" style="-fx-background-color: transparent; -fx-text-fill: #4b2a7b; -fx-alignment: CENTER_LEFT;" text="Acerca de" />
-                            </children>
-                        </VBox>
-                    </content>
-                </TitledPane>
-
-            </children>
-        </VBox>
-    </left>
-
-    <!-- CONTENIDO -->
-    <center>
-        <AnchorPane BorderPane.alignment="CENTER">
-            <children>
-
-                <!-- TÍTULO -->
-                <Label layoutX="24.0" layoutY="24.0" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="SOLICITAR UN TURNO">
-                    <font><Font size="18.0" /></font>
-                </Label>
-
-                <!-- BUSCADORES -->
-                <GridPane hgap="14.0" layoutX="24.0" layoutY="70.0" vgap="10.0">
-                    <columnConstraints>
-                        <ColumnConstraints percentWidth="60" />
-                        <ColumnConstraints percentWidth="40" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints minHeight="40" />
-                        <RowConstraints minHeight="40" />
-                    </rowConstraints>
-                    <children>
-                        <ComboBox fx:id="medicoCB" promptText="SELECCIONAR MÉDICO" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <Button maxWidth="140" onAction="#abrirFiltros" style="-fx-background-color: transparent; -fx-border-color: #4b2a7b; -fx-text-fill: #4b2a7b; -fx-background-radius: 18; -fx-border-radius: 18; -fx-padding: 6 14;" text="Filtros" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Button maxWidth="140" onAction="#buscar" style="-fx-background-color: #4b2a7b; -fx-text-fill: white; -fx-background-radius: 18; -fx-padding: 6 14; -fx-font-weight: bold;" text="Buscar" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <ComboBox fx:id="espCB" prefHeight="25.0" prefWidth="219.0" promptText="SELECCIONAR ESPECIALIDAD" />
-                    </children>
-                </GridPane>
-
-                <!-- TABLA DIAS/HORARIOS -->
-                <TableView fx:id="tablaSlots" layoutX="24.0" layoutY="168.0" prefHeight="380.0" prefWidth="820.0">
-                    <columns>
-                        <TableColumn fx:id="colDia" prefWidth="410.0" text="DIAS" />
-                        <TableColumn fx:id="colHora" prefWidth="410.0" text="HORARIOS" />
-                    </columns>
-                </TableView>
-
-                <Button layoutX="24.0" layoutY="560.0" onAction="#solicitarTurno" prefHeight="40.0" prefWidth="240.0" style="-fx-background-color: #4b2a7b; -fx-text-fill: white; -fx-background-radius: 18; -fx-font-weight: bold;" text="SOLICITAR TURNO" />
-            </children>
-            <padding><Insets bottom="24" left="0" right="24" top="0" /></padding>
-        </AnchorPane>
-    </center>
-
-    <right>
-        <AnchorPane prefWidth="0.0" BorderPane.alignment="CENTER" />
-    </right>
-
-</BorderPane>
+        <Button layoutX="24.0" layoutY="540.0"
+                onAction="#solicitarTurno"
+                prefHeight="40.0" prefWidth="240.0"
+                style="-fx-background-color: #4b2a7b;
+                       -fx-text-fill: white;
+                       -fx-background-radius: 18;
+                       -fx-font-weight: bold;"
+                text="SOLICITAR TURNO" />
+    </children>
+</AnchorPane>

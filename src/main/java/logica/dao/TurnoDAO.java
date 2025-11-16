@@ -6,7 +6,9 @@ import logica.modelo.Turno;
 
 import java.sql.*;
 import java.sql.Date;
-import java.time.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 
 public class TurnoDAO {
@@ -14,9 +16,12 @@ public class TurnoDAO {
     private static Set<LocalDateTime> cargarOcupados(long idMedico) throws SQLException {
         String sql = "SELECT fecha, hora FROM turnos WHERE id_medico=? AND estado='AGENDADO'";
         Set<LocalDateTime> set = new HashSet<>();
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setLong(1, idMedico);
+
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     Date sqlDate = rs.getDate("fecha");
@@ -41,6 +46,7 @@ public class TurnoDAO {
         for (int i = 0; i <= dias; i++) {
             LocalDate fecha = hoy.plusDays(i);
             int dow = fecha.getDayOfWeek().getValue(); // 1..7
+
             if (!agenda.containsKey(dow)) continue;
 
             for (AgendaDAO.AgendaRow row : agenda.get(dow)) {
@@ -60,17 +66,24 @@ public class TurnoDAO {
         return out;
     }
 
-    public static void reservar(long idMedico, long idPaciente, int idEspecialidad,
-                                LocalDate fecha, LocalTime hora) throws SQLException {
-        String sql = "INSERT INTO turnos (id_medico, id_paciente, id_especialidad, fecha, hora, estado) " +
+    public static void reservar(long idMedico,
+                                long idPaciente,
+                                int idEspecialidad,
+                                LocalDate fecha,
+                                LocalTime hora) throws SQLException {
+
+        String sql = "INSERT INTO turnos " +
+                "(id_medico, id_paciente, id_especialidad, fecha, hora, estado) " +
                 "VALUES (?, ?, ?, ?, ?, 'AGENDADO')";
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setLong(1, idMedico);
             ps.setLong(2, idPaciente);
             ps.setInt(3, idEspecialidad);
-            ps.setDate(4, java.sql.Date.valueOf(fecha));
-            ps.setTime(5, java.sql.Time.valueOf(hora));
+            ps.setDate(4, Date.valueOf(fecha));
+            ps.setTime(5, Time.valueOf(hora));
             ps.executeUpdate();
         }
     }
@@ -92,9 +105,12 @@ public class TurnoDAO {
         """;
 
         List<Turno> out = new ArrayList<>();
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setLong(1, idPaciente);
+
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     Date sqlDate = rs.getDate("fecha");
@@ -108,7 +124,7 @@ public class TurnoDAO {
                             fecha,
                             hora,
                             rs.getString("especialidad"),
-                            rs.getString("medico"),
+                            rs.getString("medico"),   // nombre del médico
                             rs.getString("estado")
                     ));
                 }
@@ -129,8 +145,10 @@ public class TurnoDAO {
                )
                AND estado = 'AGENDADO'
         """;
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setLong(1, idTurno);
             ps.setLong(2, idPaciente);
             return ps.executeUpdate();
@@ -139,37 +157,42 @@ public class TurnoDAO {
 
     public static List<Turno> listarDeMedico(long idMedico) throws SQLException {
         String sql = """
-        SELECT  t.id                                 AS id_turno,
-                t.fecha                              AS fecha,
-                t.hora                               AS hora,
-                e.nombre                             AS especialidad,
-                CONCAT(pac.apellido, ', ', pac.nombre) AS paciente,
-                t.estado                             AS estado
-        FROM turnos t
-        JOIN especialidades e ON e.id = t.id_especialidad
-        JOIN usuarios pac     ON pac.id = t.id_paciente
-        WHERE t.id_medico = ?
-        ORDER BY t.fecha DESC, t.hora DESC
-    """;
+            SELECT  t.id                                   AS id_turno,
+                    t.fecha                                AS fecha,
+                    t.hora                                 AS hora,
+                    e.nombre                               AS especialidad,
+                    CONCAT(pac.apellido, ', ', pac.nombre) AS paciente,
+                    t.estado                               AS estado
+            FROM turnos t
+            JOIN especialidades e ON e.id = t.id_especialidad
+            JOIN usuarios pac     ON pac.id = t.id_paciente
+            WHERE t.id_medico = ?
+            ORDER BY t.fecha DESC, t.hora DESC
+        """;
 
         List<Turno> out = new ArrayList<>();
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setLong(1, idMedico);
+
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     Date sqlDate = rs.getDate("fecha");
                     Time sqlTime = rs.getTime("hora");
+
                     LocalDate fecha = (sqlDate != null) ? sqlDate.toLocalDate() : LocalDate.now();
                     LocalTime hora  = (sqlTime != null) ? sqlTime.toLocalTime() : LocalTime.MIDNIGHT;
 
-                    // Reutilizamos tu modelo Turno: guardo en el campo "medico" el nombre del paciente para no crear otro DTO
+                    // Reutilizamos el mismo modelo Turno;
+                    // en el campo "medico" guardamos el nombre del PACIENTE para la vista del médico
                     out.add(new Turno(
                             rs.getLong("id_turno"),
                             fecha,
                             hora,
                             rs.getString("especialidad"),
-                            rs.getString("paciente"),   // <-- acá va el PACIENTE
+                            rs.getString("paciente"),   // acá va el paciente
                             rs.getString("estado")
                     ));
                 }
@@ -178,17 +201,21 @@ public class TurnoDAO {
         return out;
     }
 
-    public static int cambiarEstadoComoMedico(long idTurno, long idMedico, String nuevo) throws SQLException {
+    public static int cambiarEstadoComoMedico(long idTurno,
+                                              long idMedico,
+                                              String nuevoEstado) throws SQLException {
         String sql = """
-        UPDATE turnos
-           SET estado = ?
-         WHERE id = ?
-           AND id_medico = ?
-           AND estado IN ('AGENDADO','NO_ASISTIO','ATENDIDO')
-    """;
+            UPDATE turnos
+               SET estado = ?
+             WHERE id = ?
+               AND id_medico = ?
+               AND estado IN ('AGENDADO', 'NO_ASISTIO', 'ATENDIDO')
+        """;
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, nuevo);
+
+            ps.setString(1, nuevoEstado);
             ps.setLong(2, idTurno);
             ps.setLong(3, idMedico);
             return ps.executeUpdate();

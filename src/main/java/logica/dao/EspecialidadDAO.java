@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EspecialidadDAO {
+    private static final String INSERT_SQL = "INSERT INTO especialidades (nombre) VALUES (?)";
+
     public static List<Especialidad> listarTodas() throws SQLException {
         String sql = "SELECT id, nombre FROM especialidades ORDER BY nombre";
         List<Especialidad> out = new ArrayList<>();
@@ -29,5 +31,20 @@ public class EspecialidadDAO {
             }
         }
         return null;
+    }
+
+    public void agregar(Especialidad e) throws SQLException {
+        try (Connection cn = DBConnection.getConnection();
+             PreparedStatement ps = cn.prepareStatement(INSERT_SQL, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, e.getNombre());
+            ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    e.setId(rs.getInt(1));
+                }
+            }
+        }
     }
 }

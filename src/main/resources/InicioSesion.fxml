@@ -5,24 +5,24 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@assets/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.InicioSesionController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650.0" prefWidth="1100.0" stylesheets="@assets/styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.InicioSesionController">
     <left>
         <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
             <children>
-                <ImageView fitHeight="413.0" fitWidth="341.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="690.0" fitWidth="556.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@assets/fondoIS.png" />
                     </image>
                 </ImageView>
-                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="140.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="149.0" layoutY="570.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@assets/wpp.png" />
                     </image></ImageView>
-                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="40.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="49.0" layoutY="570.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@assets/fb.png" />
                     </image></ImageView>
-                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="90.0" layoutY="340.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="99.0" layoutY="570.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@assets/ig.png" />
                     </image></ImageView>
@@ -30,34 +30,34 @@
         </AnchorPane>
     </left>
     <right>
-        <AnchorPane prefHeight="405.0" prefWidth="268.0" BorderPane.alignment="CENTER">
+        <AnchorPane prefHeight="655.0" prefWidth="549.0" BorderPane.alignment="CENTER">
             <children>
-                <ImageView fitHeight="82.0" fitWidth="225.0" layoutY="33.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="130.0" fitWidth="289.0" layoutX="128.0" layoutY="53.0" pickOnBounds="true" preserveRatio="true">
                     <image>
                         <Image url="@assets/Logo.png" />
                     </image>
                 </ImageView>
-                <Label layoutX="19.0" layoutY="122.0" styleClass="title" text="INGRESÁ TUS DATOS">
+                <Label layoutX="191.0" layoutY="178.0" prefHeight="30.0" prefWidth="164.0" styleClass="title" text="INGRESÁ TUS DATOS" textAlignment="CENTER">
                     <font>
                         <Font name="System Bold" />
                     </font>
                 </Label>
                 <Label fx:id="inicioSMsgL" alignment="CENTER" layoutY="145.0" prefHeight="15.0" prefWidth="219.0" textAlignment="CENTER" />
-                <TextField fx:id="usuarioTF" layoutX="34.0" layoutY="175.0" promptText="DNI" />
+                <TextField fx:id="usuarioTF" layoutX="137.0" layoutY="248.0" prefHeight="40.0" prefWidth="270.0" promptText="DNI" />
 
-                <Button fx:id="inicioSB" layoutX="32.0" layoutY="260.0" mnemonicParsing="false" onAction="#inicioSBAccion" prefHeight="37.0" prefWidth="154.0" styleClass="primary-btn" text="INICIAR SESIÓN">
+                <Button fx:id="inicioSB" layoutX="138.0" layoutY="391.0" mnemonicParsing="false" onAction="#inicioSBAccion" prefHeight="50.0" prefWidth="270.0" styleClass="primary-btn" text="INICIAR SESIÓN">
                     <font>
-                        <Font name="System Bold" size="12.0" />
+                        <Font name="System Bold" size="15.0" />
                     </font></Button>
-                <PasswordField fx:id="passPF" layoutX="34.0" layoutY="209.0" promptText="CONTRASEÑA" />
-                <Button fx:id="registrarseB" layoutX="34.0" layoutY="310.0" mnemonicParsing="false" onAction="#registrarseBAccion" prefHeight="22.0" prefWidth="154.0" styleClass="primary-btn" text="REGISTRARSE">
+                <PasswordField fx:id="passPF" layoutX="138.0" layoutY="305.0" prefHeight="40.0" prefWidth="270.0" promptText="CONTRASEÑA" />
+                <Button fx:id="registrarseB" layoutX="128.0" layoutY="494.0" mnemonicParsing="false" onAction="#registrarseBAccion" prefHeight="22.0" prefWidth="154.0" styleClass="primary-btn" text="REGISTRARSE">
                     <font>
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Button>
-                <Button fx:id="salirB" layoutX="170.0" layoutY="355.0" mnemonicParsing="false" onAction="#volverBAccion" prefHeight="19.0" prefWidth="74.0" styleClass="primary-btn" text="SALIR">
+                <Button fx:id="salirB" layoutX="320.0" layoutY="492.0" mnemonicParsing="false" onAction="#volverBAccion" prefHeight="33.0" prefWidth="97.0" styleClass="primary-btn" text="SALIR">
                     <font>
-                        <Font name="System Bold" size="1.0" />
+                        <Font name="System Bold" size="12.0" />
                     </font>
                 </Button>
             </children>

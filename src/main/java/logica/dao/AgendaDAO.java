@@ -36,8 +36,7 @@ public class AgendaDAO {
                     int dow = rs.getInt(1);
                     Time hi = rs.getTime(2), hf = rs.getTime(3);
                     int inter = rs.getInt(4);
-                    map.computeIfAbsent(dow, k -> new ArrayList<>())
-                            .add(new AgendaRow(dow, hi.toLocalTime(), hf.toLocalTime(), inter));
+                    map.computeIfAbsent(dow, k -> new ArrayList<>()).add(new AgendaRow(dow, hi.toLocalTime(), hf.toLocalTime(), inter));
                 }
             }
         }
@@ -87,4 +86,25 @@ public class AgendaDAO {
             return ps.executeUpdate();
         }
     }
+    public static void agregarFila(long idMedico, int diaSemana,
+                                   LocalTime inicio, LocalTime fin, int intervalo) throws SQLException {
+
+        String sql = """
+        INSERT INTO agenda (id_medico, dia_semana, hora_inicio, hora_fin, intervalo)
+        VALUES (?, ?, ?, ?, ?)
+    """;
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setLong(1, idMedico);
+            ps.setInt(2, diaSemana);
+            ps.setTime(3, Time.valueOf(inicio));
+            ps.setTime(4, Time.valueOf(fin));
+            ps.setInt(5, intervalo);
+
+            ps.executeUpdate();
+        }
+    }
+
 }

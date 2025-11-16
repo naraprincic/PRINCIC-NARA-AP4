@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.BuscarMedicoController" prefWidth="850" prefHeight="650">
+    <children>
+        <Label layoutX="24" layoutY="24" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="BUSCAR MÉDICO">
+            <font><Font size="18"/></font>
+        </Label>
+
+        <Label layoutX="24" layoutY="76" text="Nombre / Apellido"/>
+        <TextField fx:id="txtNombreApellidoMatricula" layoutX="150" layoutY="72" prefWidth="220" promptText="Ej: García / Ana / MAT-1234"/>
+
+        <Label layoutX="400" layoutY="76" text="Especialidad"/>
+        <TextField fx:id="txtEspecialidad" layoutX="480" layoutY="72" prefWidth="220" promptText="Ej: Cardiología"/>
+        <Button layoutX="100" layoutY="124" text="Buscar" onAction="#buscar"/>
+        <Button layoutX="24" layoutY="124" text="Limpiar" onAction="#limpiar"/>
+        <Label fx:id="lblTotal" layoutX="200" layoutY="130" style="-fx-text-fill: #666;" text="Resultados: 0"/>
+
+        <TableView fx:id="tabla" layoutX="24" layoutY="170" prefWidth="800" prefHeight="420">
+            <columns>
+                <TableColumn fx:id="colMedico" prefWidth="380" text="Médico"/>
+                <TableColumn fx:id="colMatricula" prefWidth="160" text="Matrícula"/>
+                <TableColumn fx:id="colEspecialidades" prefWidth="160" text="Especialidades"/>
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

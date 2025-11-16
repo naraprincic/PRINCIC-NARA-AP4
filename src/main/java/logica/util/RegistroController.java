@@ -23,10 +23,8 @@ public class RegistroController {
     @FXML
     public void registrarseBAccion(ActionEvent e) {
         try {
-            if (nombreTF.getText().isBlank() || apellidoTF.getText().isBlank() || dniTF.getText().isBlank() ||
-                    correoTF.getText().isBlank() || telefonoTF.getText().isBlank() || direccionTF.getText().isBlank() ||
-                    tipoUsuarioCB.getValue() == null) {
-                registroMsgL.setText("Completá todos los campos"); return;
+            if (nombreTF.getText().isBlank() || apellidoTF.getText().isBlank() || dniTF.getText().isBlank() || correoTF.getText().isBlank() || telefonoTF.getText().isBlank() || direccionTF.getText().isBlank() || tipoUsuarioCB.getValue() == null) {registroMsgL.setText("Completá todos los campos");
+                return;
             }
             if (!dniTF.getText().matches("\\d+")) { registroMsgL.setText("DNI inválido"); return; }
 

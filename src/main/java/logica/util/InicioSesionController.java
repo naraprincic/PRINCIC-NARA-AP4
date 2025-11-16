@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import java.net.URL;
 
 public class InicioSesionController {
+
     @FXML private TextField usuarioTF;
     @FXML private PasswordField passPF;
     @FXML private Label inicioSMsgL;
@@ -31,30 +32,29 @@ public class InicioSesionController {
                 return;
             }
 
-            Session.setUsuarioActual(u);
+            Sesion.setUsuarioActual(u);
 
-            // Elegir vista según rol
             String rol = u.getRol() == null ? "" : u.getRol().toUpperCase();
             String fxml;
             String titulo;
 
             switch (rol) {
                 case "ADMIN":
-                    fxml = "/Admin.fxml";
+                    fxml   = Views.ADMIN;
                     titulo = "CIMAD - Panel Admin";
                     break;
                 case "MEDICO":
-                    fxml = "/Medico.fxml";
+                    fxml   = Views.MEDICO;
                     titulo = "CIMAD - Panel Médico";
                     break;
                 case "PACIENTE":
                 default:
-                    fxml = "/Solicitar.fxml";
+
+                    fxml   = Views.PACIENTE_MAIN;
                     titulo = "CIMAD - Turnos";
                     break;
             }
 
-            // Cargar FXML y setear escena
             URL vista = getClass().getResource(fxml);
             if (vista == null) {
                 inicioSMsgL.setText("No encuentro la vista: " + fxml + " (revisá /resources)");
@@ -72,14 +72,21 @@ public class InicioSesionController {
         }
     }
 
-
     @FXML
     public void registrarseBAccion(ActionEvent e) {
         try {
-            Stage st = (Stage)((Button)e.getSource()).getScene().getWindow();
-            st.setScene(new Scene(FXMLLoader.load(getClass().getResource("/Registro.fxml"))));
-        } catch (Exception ex) { ex.printStackTrace(); inicioSMsgL.setText("No se pudo abrir Registro"); }
+            Stage st = (Stage) ((Button) e.getSource()).getScene().getWindow();
+            st.setScene(new Scene(
+                    FXMLLoader.load(getClass().getResource(Views.REGISTRO))
+            ));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            inicioSMsgL.setText("No se pudo abrir Registro");
+        }
     }
 
-    @FXML public void volverBAccion(ActionEvent e) { ((Stage)((Button)e.getSource()).getScene().getWindow()).close(); }
+    @FXML
+    public void volverBAccion(ActionEvent e) {
+        ((Stage) ((Button) e.getSource()).getScene().getWindow()).close();
+    }
 }

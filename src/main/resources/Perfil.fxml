@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="logica.util.PerfilController" prefWidth="850" prefHeight="650">
+
+    <children>
+        <Label layoutX="24" layoutY="24" style="-fx-text-fill: #4b2a7b; -fx-font-weight: bold;" text="DATOS PERSONALES">
+            <font><Font size="18"/></font>
+        </Label>
+
+        <GridPane layoutX="24" layoutY="70" hgap="15" vgap="12">
+
+            <columnConstraints>
+                <ColumnConstraints prefWidth="120"/>
+                <ColumnConstraints prefWidth="260"/>
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints prefHeight="30"/>
+                <RowConstraints prefHeight="30"/>
+                <RowConstraints prefHeight="30"/>
+                <RowConstraints prefHeight="30"/>
+                <RowConstraints prefHeight="30"/>
+                <RowConstraints prefHeight="30"/>
+                <RowConstraints prefHeight="150"/>
+            </rowConstraints>
+
+            <children>
+
+                <Label text="Nombre y apellido:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="lblNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="DNI:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="lblDni" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="lblCorreo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label fx:id="lblTelefono" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Dirección:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label fx:id="lblDireccion" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Rol:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <Label fx:id="lblRol" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <VBox fx:id="boxEspecialidades" spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="6" GridPane.columnSpan="2">
+
+                    <children>
+                        <Label text="Especialidades del médico:" style="-fx-text-fill:#4b2a7b; -fx-font-weight:bold;"/>
+                        <ListView fx:id="lstEspecialidades" prefHeight="120"/>
+                        <HBox spacing="6">
+                            <ComboBox fx:id="cbEspecialidadesDisponibles" promptText="Agregar especialidad..."/>
+                            <Button text="Agregar" onAction="#agregarEspecialidad"/>
+                            <Button text="Quitar seleccionada" onAction="#quitarEspecialidad"/>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </GridPane>
+    </children>
+</AnchorPane>
